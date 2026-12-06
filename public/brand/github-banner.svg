@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Elysio</title>
+  <desc id="desc">Elysio’s Ripple symbol beside the project name on a dark background. Four tracks represent its four supported networks.</desc>
+  <defs><clipPath id="frame"><rect width="1200" height="300" rx="18"/></clipPath></defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="300" fill="#101111"/>
+    <g fill="none" stroke="#353932" stroke-width="2" transform="rotate(-24 956 150)">
+      <ellipse cx="970" cy="155" rx="281" ry="170"/>
+      <ellipse cx="970" cy="155" rx="242" ry="134"/>
+      <ellipse cx="970" cy="155" rx="200" ry="100"/>
+      <ellipse cx="970" cy="155" rx="156" ry="66"/>
+      <circle cx="689" cy="155" r="6" fill="#f2f238"/>
+      <circle cx="970" cy="21" r="6" fill="#c4f083"/>
+      <circle cx="1170" cy="155" r="6" fill="#89b7ef"/>
+      <circle cx="970" cy="221" r="6" fill="#f0ce73"/>
+    </g>
+    <g fill="#f2f238" transform="translate(62 83) scale(1.36)">
+      <path fill-rule="evenodd" d="M82 9C60 -1 33 7 17 28C-2 52 1 78 19 89C29 95 41 96 53 92C34 91 27 83 28 69C29 55 43 43 61 36C78 29 91 23 89 17C88 12 85 10 82 9ZM21 58C24 36 45 17 65 16C71 16 74 19 68 23C57 30 34 37 21 58Z" />
+      <path d="M92 36C77 40 60 48 50 60C39 73 43 87 56 88C71 89 87 74 94 56C83 69 71 79 64 74C57 69 68 53 87 44C95 40 97 35 92 36Z" />
+    </g>
+    <text x="245" y="165" fill="#f4f4ea" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="700" letter-spacing="-5">Elysio</text>
+    <text x="250" y="207" fill="#c3c6b9" font-family="monospace" font-size="19">Post-quantum launch approvals</text>
+  </g>
+</svg>

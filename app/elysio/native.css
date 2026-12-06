@@ -1,0 +1,232 @@
+.native-page {
+  max-width: 1600px;
+  margin: 0 auto;
+  background: var(--console-paper, #101212);
+  padding: clamp(16px, 3.2vw, 52px);
+  color: var(--console-ink, #eee);
+  font-family: var(--console-mono), monospace;
+  min-height: 90vh;
+}
+.native-page * {
+  box-sizing: border-box;
+}
+.native-heading {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--console-line, #3a3d3d);
+  margin-bottom: 24px;
+  padding: 20px 0 26px;
+}
+.native-page h1,
+.native-page h2,
+.native-page h3 {
+  margin: 0 0 14px;
+  font-family: var(--console-pixel), monospace;
+  font-weight: 400;
+}
+.native-page h1 {
+  font-size: clamp(32px, 5vw, 78px);
+  line-height: 1.06;
+  color: #f2f238;
+  overflow-wrap: anywhere;
+}
+.native-page h2 {
+  font-size: clamp(22px, 2vw, 34px);
+}
+.native-page h3 {
+  font-size: 19px;
+}
+.native-page p {
+  line-height: 1.55;
+  margin: 10px 0 15px;
+  overflow-wrap: anywhere;
+}
+.native-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.native-box {
+  background: #151717;
+  border: 1px solid #444747;
+  padding: clamp(14px, 2vw, 28px);
+  min-width: 0;
+}
+.native-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+.native-fields .wide {
+  grid-column: 1/-1;
+}
+.native-page label {
+  display: block;
+  font-size: 14px;
+  margin: 14px 0;
+}
+.native-page label small {
+  margin-left: 8px;
+  color: #b5b9b5;
+}
+.native-page input:not([type="checkbox"]):not([type="file"]),
+.native-page select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px;
+  background: #222525;
+  color: #f2f2e9;
+  border: 1px solid #59605c;
+  font: inherit;
+}
+.native-page dl {
+  display: grid;
+  grid-template-columns: minmax(100px, 36%) 1fr;
+  border-top: 1px solid #3f4441;
+  padding-top: 12px;
+  gap: 8px 14px;
+  font-size: 14px;
+}
+.native-page dd {
+  margin: 0;
+}
+.native-page dt,
+.native-page small {
+  color: #bcc0b8;
+}
+.native-page small {
+  line-height: 1.5;
+}
+.native-page code {
+  background: #222525;
+  color: #f2f2e9;
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.native-wallet {
+  margin: 14px 0;
+}
+.native-action {
+  border-top: 1px solid #484d48;
+  margin-top: 18px;
+  padding-top: 2px;
+}
+.native-page button,
+.native-board-link {
+  border: 1px solid #586056;
+  padding: 10px 14px;
+  color: inherit;
+  background: #272a26;
+  font: inherit;
+  cursor: pointer;
+}
+.native-page button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.native-page .native-primary,
+.native-page [aria-pressed="true"] {
+  background: #f2f238;
+  color: #141610;
+}
+.native-primary {
+  display: block;
+  margin-top: 14px;
+}
+.native-tabs,
+.native-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.native-quote,
+.native-success {
+  display: grid;
+  gap: 8px;
+  background: #202722;
+  padding: 12px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.native-page a {
+  color: #eff64e;
+}
+.native-board-link {
+  display: inline-block;
+  margin: 12px 0;
+}
+.native-token-logo {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+.native-token-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.native-table {
+  overflow-x: auto;
+}
+.native-page table {
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.native-page td,
+.native-page th {
+  padding: 8px;
+  border-bottom: 1px solid #434842;
+  text-align: left;
+}
+.native-page [role="alert"] {
+  color: #ffbaba;
+}
+.native-page [role="status"] {
+  overflow-wrap: anywhere;
+}
+.native-page .candles {
+  min-width: 0;
+}
+.native-page input:focus-visible,
+.native-page button:focus-visible,
+.native-page a:focus-visible {
+  outline: 2px solid #f2f238;
+  outline-offset: 2px;
+}
+@media (max-width: 880px) {
+  .native-grid {
+    grid-template-columns: 1fr;
+  }
+  .native-heading > img {
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (max-width: 480px) {
+  .native-fields {
+    grid-template-columns: 1fr;
+  }
+  .native-heading {
+    padding-top: 6px;
+  }
+  .native-heading > img {
+    display: none;
+  }
+  .native-page {
+    padding: 12px;
+  }
+  .native-page dl {
+    grid-template-columns: 1fr;
+  }
+  .native-page dd {
+    margin-bottom: 5px;
+  }
+}

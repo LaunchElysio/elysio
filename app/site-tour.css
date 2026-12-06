@@ -1,0 +1,228 @@
+html:has(.tour-dialog[open]) {
+  overflow: hidden;
+}
+.tour-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(34rem, calc(100vw - 24px));
+  max-height: min(90dvh, calc(100dvh - 24px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  background: #121414;
+  border: 1px solid #454a45;
+  border-radius: 6px;
+  box-shadow: 0 20px 70px #000a;
+  color: var(--console-ink);
+  font-family: var(--console-mono);
+}
+.tour-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.tour-top,
+.tour-progress,
+.tour-footer {
+  flex-shrink: 0;
+}
+.tour-dialog::backdrop {
+  background: #050606cc;
+}
+.tour-top,
+.tour-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tour-top {
+  padding: 0.6rem 1.2rem;
+  color: var(--console-muted);
+  font-size: 0.875rem;
+}
+.tour-count {
+  margin-left: 0.5rem;
+  color: var(--console-cyan);
+}
+.tour-dialog button,
+.tour-replay {
+  font: inherit;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.tour-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--console-muted);
+}
+.tour-close:is(:hover, :focus-visible) {
+  background: #272928;
+  color: var(--console-ink);
+}
+.tour-progress {
+  display: flex;
+  gap: 4px;
+  margin: 0 1.4rem;
+}
+.tour-progress i {
+  flex: 1;
+  height: 2px;
+  background: #353a36;
+}
+.tour-progress .filled {
+  background: var(--console-cyan);
+}
+.tour-content {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1rem, 3vw, 1.75rem) 1.4rem 1.2rem;
+}
+.tour-content h2 {
+  font: 400 clamp(2.1rem, 5vw, 3.3rem) / 1.04 var(--console-pixel);
+  letter-spacing: -0.035em;
+  margin: 0;
+  outline: none;
+}
+.tour-content > p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0.75rem 0 1.1rem;
+  color: #c9cdc6;
+}
+.tour-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tour-venues {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.tour-venues li,
+.tour-items li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.tour-venues li {
+  padding: 0.7rem;
+  background: #191b1a;
+  border: 1px solid var(--console-line);
+  border-radius: 4px;
+}
+.tour-venues img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.tour-content strong {
+  color: var(--console-ink);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.tour-venues span {
+  display: block;
+  color: var(--console-muted);
+  font-size: 0.82rem;
+}
+.tour-items li {
+  align-items: flex-start;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--console-line);
+}
+.tour-items svg {
+  flex: none;
+  margin-top: 0.12rem;
+  color: var(--console-cyan);
+}
+.tour-items p {
+  font-size: 0.94rem;
+  color: #bcc1ba;
+  line-height: 1.45;
+  margin: 0.12rem 0 0;
+}
+.tour-footer {
+  padding: 0.85rem 1.4rem;
+  border-top: 1px solid var(--console-line);
+}
+.tour-primary,
+.tour-secondary {
+  min-height: 42px;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+.tour-primary {
+  color: #151609;
+  background: var(--console-yellow);
+}
+.tour-primary:hover {
+  background: #ffff79;
+}
+.tour-secondary {
+  color: var(--console-ink);
+  border: 1px solid #414540;
+}
+.tour-secondary:hover {
+  background: #232724;
+}
+.tour-dialog button:focus-visible,
+.tour-replay:focus-visible {
+  outline: 2px solid var(--console-cyan);
+  outline-offset: 2px;
+}
+.tour-replay {
+  color: var(--console-cyan);
+  background: transparent;
+  border: 0;
+  display: block;
+  margin: 0.5rem auto 0;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.94rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 420px) {
+  .tour-content,
+  .tour-footer {
+    padding-inline: 1rem;
+  }
+  .tour-top {
+    padding-inline: 0.85rem;
+  }
+  .tour-progress {
+    margin-inline: 1rem;
+  }
+  .tour-content h2 {
+    font-size: clamp(1.7rem, 8vw, 2.1rem);
+  }
+  .tour-content > p {
+    font-size: 0.94rem;
+    line-height: 1.4;
+  }
+  .tour-footer button {
+    font-size: 0.9rem;
+    white-space: nowrap;
+    padding-inline: 0.65rem;
+  }
+  .tour-venues li {
+    padding: 0.45rem;
+    gap: 0.45rem;
+  }
+  .tour-venues img {
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tour-dialog[open] {
+    animation: console-in 0.18s ease-out;
+  }
+}

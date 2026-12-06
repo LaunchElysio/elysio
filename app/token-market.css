@@ -1,0 +1,788 @@
+.terminal {
+  --terminal-ink: var(--console-ink, #eeeee9);
+  --terminal-muted: var(--console-muted, #a8adaa);
+  --terminal-paper: var(--console-paper, #111212);
+  --terminal-line: var(--console-line, #2e3030);
+  --terminal-yellow: var(--console-yellow, #f2f238);
+  --terminal-cyan: var(--console-cyan, #58e4f3);
+  --terminal-buy: #81ed91;
+  --terminal-sell: #ff7b9c;
+  --terminal-grid: #363a3a;
+  --terminal-cursor: #d6e1dc;
+  --glyph: #cfabff;
+  --terminal-mono: var(--console-mono, "Courier New", monospace);
+  --terminal-display: var(--console-pixel, var(--terminal-mono));
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 6px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  color: var(--terminal-ink);
+  font-family: var(--terminal-mono);
+  font-size: 1rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  container: terminal / inline-size;
+  color-scheme: dark;
+}
+.terminal[data-route="pons"] {
+  --glyph: #94eaa3;
+}
+.terminal[data-route="bankr"] {
+  --glyph: #89adff;
+}
+.terminal[data-route="flap"] {
+  --glyph: #ffaf62;
+}
+
+.terminal button,
+.terminal input {
+  font-family: inherit;
+}
+.terminal button {
+  cursor: pointer;
+}
+.terminal button:disabled {
+  cursor: default;
+  opacity: 0.57;
+}
+.terminal :is(a, button, input, summary, svg[tabindex]):focus-visible {
+  outline: 2px solid var(--terminal-cyan);
+  outline-offset: -2px;
+}
+.terminal :is(h1, h2, p, dl, dd) {
+  margin: 0;
+}
+.terminal :is(.asset-name, .address-tile, .market-card, .metric-row > div) {
+  background: var(--terminal-paper);
+  border: 1px solid var(--terminal-line);
+  border-radius: 4px;
+}
+.terminal .asset-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 27%);
+  gap: 6px;
+}
+.terminal .asset-name {
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.terminal .market-crumb,
+.terminal .asset-meta,
+.terminal .asset-origin,
+.terminal .venue-chip,
+.terminal .share-link,
+.terminal .address-tile-foot,
+.terminal .wallet-summary,
+.terminal .market-updated {
+  display: flex;
+  align-items: center;
+}
+.terminal .market-crumb {
+  gap: 8px;
+  color: var(--terminal-muted);
+  font-size: 0.81rem;
+  line-height: 1.3;
+}
+.terminal .market-crumb a {
+  text-decoration: none;
+}
+.terminal .market-crumb a:hover {
+  color: var(--terminal-cyan);
+}
+.terminal .asset-name h1 {
+  margin: auto 0 0;
+  padding: clamp(16px, 2.5vw, 34px) 0 10px;
+  color: var(--terminal-yellow);
+  font-family: var(--terminal-display);
+  font-size: clamp(2.7rem, 5.6cqw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+.terminal .asset-meta {
+  gap: 12px;
+  justify-content: space-between;
+}
+.terminal .asset-origin {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-width: 0;
+}
+.terminal .asset-origin small {
+  color: var(--terminal-muted);
+  font-size: 0.81rem;
+}
+.terminal .ticker-chip {
+  color: var(--terminal-ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.terminal .venue-chip {
+  gap: 6px;
+  color: var(--terminal-muted);
+  font-size: 0.88rem;
+}
+.terminal .venue-chip img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+.terminal .share-link,
+.terminal .market-updated button,
+.terminal .market-feedback .text-btn,
+.terminal .trade-pending .text-btn {
+  background: #191b1b;
+  color: var(--terminal-ink);
+  border: 1px solid var(--terminal-line);
+  border-radius: 3px;
+  gap: 6px;
+  padding: 6px 10px;
+  white-space: nowrap;
+  font-size: 0.81rem;
+}
+.terminal .address-tile {
+  --cell: 16px;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  display: grid;
+  grid-template-rows: minmax(96px, 1fr) auto;
+}
+.terminal .address-surface {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 12px;
+  background-color: #0c1010;
+  background-image:
+    radial-gradient(
+      ellipse at 50% 55%,
+      color-mix(in srgb, var(--glyph) 11%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(#414646 0.75px, transparent 0.85px);
+  background-position:
+    center,
+    1px 1px;
+  background-size:
+    auto,
+    var(--cell) var(--cell);
+}
+.terminal .address-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 2px,
+    #00000020 2px 3px
+  );
+}
+.terminal .glyph-frame {
+  --mark: color-mix(in srgb, var(--glyph) 45%, #243231);
+  width: clamp(72px, 9.5cqw, 136px);
+  aspect-ratio: 1;
+  padding: 5px;
+  display: grid;
+  place-items: center;
+  color: var(--glyph);
+  background:
+    linear-gradient(var(--mark) 0 0) left top / 10px 1px,
+    linear-gradient(var(--mark) 0 0) left top / 1px 10px,
+    linear-gradient(var(--mark) 0 0) right top / 10px 1px,
+    linear-gradient(var(--mark) 0 0) right top / 1px 10px,
+    linear-gradient(var(--mark) 0 0) left bottom / 10px 1px,
+    linear-gradient(var(--mark) 0 0) left bottom / 1px 10px,
+    linear-gradient(var(--mark) 0 0) right bottom / 10px 1px,
+    linear-gradient(var(--mark) 0 0) right bottom / 1px 10px;
+  background-repeat: no-repeat;
+}
+.terminal .glyph-frame > :is(img, svg) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.terminal .address-tile-foot {
+  min-width: 0;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--terminal-line);
+  background: #141616;
+  color: var(--terminal-muted);
+  font-size: 0.81rem;
+}
+.terminal .address-tile-foot code {
+  color: var(--terminal-ink);
+  font: inherit;
+  padding: 0;
+  word-break: normal;
+  white-space: nowrap;
+  background: transparent;
+}
+.terminal .address-tile-foot svg {
+  flex-shrink: 0;
+}
+.terminal .metric-row {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.terminal .metric-row > div {
+  min-width: 0;
+  padding: 12px 15px;
+}
+.terminal .metric-row > div > small,
+.terminal .trade-amount > span,
+.terminal .trade-table th {
+  display: block;
+  color: var(--terminal-muted);
+  font-size: 0.79rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.terminal .metric-row strong {
+  margin-top: 4px;
+  display: block;
+  font-size: clamp(1.015rem, 2.05cqw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.terminal .metric-row > div > span {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 0.83rem;
+}
+.terminal .gain {
+  color: var(--terminal-buy);
+}
+.terminal .loss {
+  color: var(--terminal-sell);
+}
+.terminal .market-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 29.5%);
+  gap: 6px;
+  align-items: start;
+}
+.terminal .market-main,
+.terminal .market-aside {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+.terminal .market-card {
+  min-width: 0;
+  padding: 16px;
+}
+.terminal .market-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.terminal .market-card h2 {
+  color: var(--terminal-ink);
+  font-family: var(--terminal-display);
+  font-size: clamp(1.2rem, 2cqw, 1.55rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  font-weight: 600;
+}
+.terminal .market-heading > svg {
+  color: var(--terminal-muted);
+}
+.terminal .market-heading p,
+.terminal .market-muted {
+  margin-top: 4px;
+  color: var(--terminal-muted);
+  font-size: 0.88rem;
+}
+.terminal .intervals,
+.terminal .trade-side {
+  display: flex;
+  align-items: stretch;
+  padding: 2px;
+  gap: 2px;
+  background: #080909;
+  border: 1px solid #262929;
+  border-radius: 3px;
+}
+.terminal .intervals button,
+.terminal .trade-side button {
+  min-height: 31px;
+  padding: 4px 8px;
+  color: var(--terminal-muted);
+  border-radius: 1px;
+  font-size: 0.83rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.terminal .intervals button[aria-pressed="true"] {
+  background: #303332;
+  color: var(--terminal-ink);
+}
+.terminal .candles {
+  padding: 8px 8px 0;
+  background: #0a0d0c;
+  border: 1px solid #242828;
+  border-radius: 2px;
+}
+.terminal .chart-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 12px;
+  min-height: 28px;
+  color: var(--terminal-muted);
+  font-size: 0.79rem;
+}
+.terminal .chart-readout b {
+  color: var(--terminal-ink);
+  font-weight: 500;
+}
+.terminal .candles svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.terminal .candles text {
+  font-family: var(--terminal-mono);
+  font-size: 12px;
+  fill: var(--terminal-muted);
+}
+.terminal .market-empty {
+  border: 1px dashed var(--terminal-line);
+  padding: 20px 12px;
+  text-align: center;
+  color: var(--terminal-muted);
+  background: #0a0c0b;
+  font-size: 0.9rem;
+}
+.terminal .chart-empty {
+  min-height: 248px;
+  display: grid;
+  place-items: center;
+}
+.terminal .trades-scroll {
+  overflow: auto;
+  max-height: 430px;
+  scrollbar-color: #4a4e4c transparent;
+}
+.terminal .trade-table {
+  border-collapse: collapse;
+  width: 100%;
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+.terminal .trade-table th,
+.terminal .trade-table td {
+  text-align: start;
+  padding: 8px 7px;
+  border-bottom: 1px solid #272a29;
+}
+.terminal .trade-table th {
+  display: table-cell;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #1c1e1d;
+}
+.terminal .trade-table :is(th, td):nth-child(4),
+.terminal .trade-table :is(th, td):nth-child(5),
+.terminal .trade-table :is(th, td):last-child {
+  text-align: end;
+}
+.terminal .trade-table td:first-child {
+  color: #c5cbc5;
+}
+.terminal .trade-table a,
+.terminal .market-info a,
+.terminal .trade-pending a,
+.terminal .market-inline {
+  color: var(--terminal-cyan);
+  text-decoration: none;
+}
+.terminal .side-pill {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid;
+  border-radius: 2px;
+  font-size: 0.77rem;
+  text-transform: uppercase;
+}
+.terminal .side-pill.buy {
+  color: var(--terminal-buy);
+  border-color: #37543e;
+  background: #18261c;
+}
+.terminal .side-pill.sell {
+  color: var(--terminal-sell);
+  border-color: #63404a;
+  background: #2d1b20;
+}
+.terminal .activity-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  border-top: 1px solid var(--terminal-line);
+  margin-top: 12px;
+  padding-top: 10px;
+  color: var(--terminal-muted);
+  font-size: 0.83rem;
+}
+.terminal .activity-stats b {
+  color: var(--terminal-ink);
+}
+.terminal .trade-side button {
+  flex: 1;
+  font-size: 0.94rem;
+  text-transform: uppercase;
+}
+.terminal .trade-side .buy[aria-pressed="true"] {
+  background: #253a2a;
+  color: var(--terminal-buy);
+}
+.terminal .trade-side .sell[aria-pressed="true"] {
+  background: #40252d;
+  color: var(--terminal-sell);
+}
+.terminal .trade-amount {
+  display: block;
+  padding: 13px 12px;
+  margin: 12px 0 0;
+  background: #0a0b0b;
+  border: 1px solid var(--terminal-line);
+  border-radius: 3px;
+}
+.terminal .trade-amount:focus-within {
+  border-color: var(--terminal-cyan);
+}
+.terminal .trade-amount > div,
+.terminal .slip-line,
+.terminal .slip-line span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.terminal .trade-amount input {
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  padding: 4px 0 0;
+  background: transparent;
+  border: 0;
+  color: var(--terminal-ink);
+  outline: none;
+  box-shadow: none;
+  font-size: clamp(1.55rem, 3cqw, 2.2rem);
+  line-height: 1.2;
+}
+.terminal .trade-amount input::placeholder {
+  color: #90978e;
+}
+.terminal .trade-amount b {
+  color: var(--terminal-ink);
+  font-size: 0.94rem;
+}
+.terminal .slip-line {
+  margin: 13px 0;
+  font-size: 0.9rem;
+  color: var(--terminal-muted);
+}
+.terminal .slip-line input {
+  width: 58px;
+  padding: 3px 5px;
+  text-align: right;
+  background: #080a09;
+  border: 1px solid var(--terminal-line);
+  border-radius: 2px;
+  color: var(--terminal-ink);
+  font: inherit;
+}
+.terminal .trade-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 3px;
+  color: #08262a;
+  background: var(--terminal-cyan);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+.terminal .trade-review,
+.terminal .trade-pending,
+.terminal .market-feedback {
+  margin: 10px 0;
+  padding: 12px;
+  border: 1px solid #394140;
+  border-left: 2px solid var(--terminal-cyan);
+  background: #131a1a;
+  color: var(--terminal-ink);
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
+.terminal .market-feedback[role="status"] {
+  margin: 0;
+}
+.terminal .swap-card .market-feedback[role="status"] {
+  margin-top: 10px;
+}
+.terminal .trade-review dl {
+  margin: 8px 0;
+}
+.terminal .trade-review p + p {
+  margin-top: 4px;
+}
+.terminal .trade-pending a,
+.terminal .market-inline {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 6px;
+}
+.terminal .wallet-summary {
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--terminal-muted);
+  font-size: 0.79rem;
+}
+.terminal .market-info {
+  margin-top: 12px;
+}
+.terminal .market-info > div,
+.terminal .trade-review dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--terminal-line);
+  font-size: 0.88rem;
+}
+.terminal :is(.market-info, .trade-review) dt {
+  color: var(--terminal-muted);
+}
+.terminal :is(.market-info, .trade-review) dd {
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.terminal .market-info dd a {
+  overflow-wrap: anywhere;
+}
+.terminal .details-card > p {
+  margin-top: 8px;
+}
+.terminal .market-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+.terminal .market-sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  color: var(--terminal-ink);
+  border: 1px solid var(--terminal-line);
+  border-radius: 2px;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+.terminal .details-card details {
+  color: var(--terminal-muted);
+  font-size: 0.85rem;
+}
+.terminal .details-card summary {
+  width: fit-content;
+  cursor: pointer;
+}
+.terminal .market-updated {
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  border-top: 1px solid var(--terminal-line);
+  padding-top: 12px;
+  color: var(--terminal-muted);
+  font-size: 0.81rem;
+}
+.terminal .market-updated button {
+  display: inline-flex;
+  align-items: center;
+}
+.terminal .sr-only {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  position: absolute;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .terminal .address-tile:is(:hover, :focus-visible) {
+    border-color: var(--glyph);
+  }
+  .terminal .address-tile:is(:hover, :focus-visible) .address-tile-foot {
+    color: var(--glyph);
+  }
+  .terminal .share-link:hover,
+  .terminal .market-updated button:hover,
+  .terminal .intervals button:hover,
+  .terminal .trade-side button:hover,
+  .terminal .market-sources a:hover {
+    color: var(--terminal-cyan);
+    background: #242a29;
+  }
+  .terminal .trade-table tr:hover td {
+    background: #1b1e1d;
+  }
+  .terminal :is(.trade-table, .market-info, .trade-pending) a:hover {
+    text-decoration: underline;
+  }
+  .terminal .trade-primary:hover:not(:disabled) {
+    background: #a0f7ff;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .terminal .glyph-frame {
+    transition:
+      transform 240ms ease,
+      filter 240ms ease;
+  }
+  .terminal .address-tile:hover .glyph-frame {
+    transform: scale(1.065);
+    filter: drop-shadow(
+      0 0 5px color-mix(in srgb, var(--glyph) 34%, transparent)
+    );
+  }
+  .terminal button {
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      border-color 140ms ease;
+  }
+}
+@container terminal (max-width: 765px) {
+  .terminal .market-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .terminal .market-main,
+  .terminal .market-aside {
+    display: contents;
+  }
+  .terminal .market-grid > :is(.market-main, .market-aside) > section {
+    width: 100%;
+  }
+  .terminal .market-main > section:first-child {
+    order: -2;
+  }
+  .terminal .swap-card {
+    order: -1;
+  }
+}
+@container terminal (max-width: 630px) {
+  .terminal .asset-heading {
+    grid-template-columns: minmax(0, 1fr) 116px;
+  }
+  .terminal .asset-name {
+    padding: 13px;
+  }
+  .terminal .asset-name h1 {
+    font-size: clamp(1.9rem, 7.6cqw, 3.1rem);
+    padding: 16px 0 10px;
+  }
+  .terminal .asset-meta {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .terminal .asset-origin {
+    gap: 5px 8px;
+  }
+  .terminal .market-crumb {
+    flex-wrap: wrap;
+    gap: 3px 6px;
+  }
+  .terminal .address-surface {
+    padding: 5px;
+  }
+  .terminal .address-tile-foot {
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 1px;
+    font-size: 0.73rem;
+  }
+  .terminal .address-tile-foot > span {
+    display: none;
+  }
+  .terminal .address-tile[data-copied="true"] .address-tile-foot > span {
+    display: inline;
+    color: var(--terminal-cyan);
+  }
+  .terminal .address-tile[data-copied="true"] .address-tile-foot code {
+    display: none;
+  }
+  .terminal .address-tile-foot svg {
+    width: 12px;
+    height: 12px;
+  }
+  .terminal .metric-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .terminal .metric-row > div {
+    padding: 9px 10px;
+  }
+  .terminal .metric-row > div:first-child {
+    grid-column: span 2;
+  }
+  .terminal .share-link {
+    padding: 4px 7px;
+  }
+  .terminal .market-card {
+    padding: 12px;
+  }
+  .terminal .details-card .market-info > div {
+    display: block;
+  }
+  .terminal .details-card .market-info dd {
+    text-align: left;
+  }
+}
+@container terminal (max-width: 385px) {
+  .terminal .asset-heading {
+    grid-template-columns: minmax(0, 1fr) 92px;
+  }
+  .terminal .address-tile-foot svg {
+    display: none;
+  }
+  .terminal .market-heading {
+    flex-wrap: wrap;
+  }
+}

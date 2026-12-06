@@ -1,0 +1,209 @@
+.resource-page {
+  min-height: calc(100dvh - 64px);
+  padding: clamp(1.25rem, 4vw, 4.5rem);
+  color: var(--console-ink);
+  background: var(--console-paper);
+  border: 1px solid var(--console-line);
+  border-radius: 5px;
+}
+.resource-heading,
+.resource-layout {
+  width: min(100%, 75rem);
+  margin-inline: auto;
+}
+.resource-heading {
+  padding-bottom: clamp(1.25rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--console-line);
+}
+.resource-heading h1 {
+  max-width: 22ch;
+  margin: 0;
+  font: 400 clamp(2.4rem, 6vw, 6rem) / 1.02 var(--console-pixel);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.resource-heading > p {
+  max-width: 65ch;
+  margin: 1rem 0 0;
+  color: #c5c9c3;
+  font: 400 1.1rem/1.55 var(--console-mono);
+}
+.resource-heading .resource-date {
+  color: var(--console-muted);
+  font-size: 0.9rem;
+}
+.resource-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+  grid-template-areas: "article index";
+  align-items: start;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  padding-top: clamp(1.35rem, 3vw, 2.75rem);
+}
+.resource-index {
+  grid-area: index;
+  position: sticky;
+  top: 4.5rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--console-line);
+  font-family: var(--console-mono);
+}
+.resource-index h2 {
+  margin: 0 0 0.7rem;
+  color: var(--console-ink);
+  font-size: 1rem;
+}
+.resource-index ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.resource-index a {
+  display: inline-block;
+  padding-block: 0.36rem;
+  color: var(--console-muted);
+  font-size: 0.94rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.resource-index a:hover {
+  color: var(--console-cyan);
+  text-decoration: underline;
+}
+.resource-article {
+  grid-area: article;
+  min-width: 0;
+  max-width: 70ch;
+  color: #d4d6d0;
+  font:
+    400 1.12rem/1.65 "DM Sans",
+    sans-serif;
+  overflow-wrap: break-word;
+}
+.resource-article section:focus {
+  outline: none;
+}
+.resource-article section:target h2 {
+  text-decoration: underline var(--console-cyan);
+  text-underline-offset: 0.22em;
+}
+.resource-article section + section,
+.resource-related {
+  margin-top: 2rem;
+  border-top: 1px solid var(--console-line);
+  padding-top: 1.75rem;
+}
+.resource-article h2 {
+  margin: 0 0 0.7rem;
+  color: var(--console-ink);
+  font: 500 clamp(1.18rem, 2.3vw, 1.6rem) / 1.3 var(--console-mono);
+  letter-spacing: -0.03em;
+}
+.resource-article p,
+.resource-article ol,
+.resource-definitions {
+  margin: 0 0 0.75rem;
+}
+.resource-article section > :last-child {
+  margin-bottom: 0;
+}
+.resource-article ol {
+  padding-left: 1.6em;
+}
+.resource-article ol li + li {
+  margin-top: 0.4rem;
+}
+.resource-article ol li::marker {
+  color: var(--console-muted);
+}
+.resource-article a {
+  color: var(--console-cyan);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.resource-article a:hover {
+  color: #b1f7fe;
+}
+.resource-page a:focus-visible {
+  outline: 2px solid var(--console-cyan);
+  outline-offset: 3px;
+}
+.resource-definitions,
+.resource-venues {
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--console-line);
+  border-radius: 4px;
+  background: #171919;
+}
+.resource-definitions div,
+.resource-venues li {
+  padding: 0.7rem 0;
+}
+.resource-definitions div + div,
+.resource-venues li + li {
+  border-top: 1px solid var(--console-line);
+}
+.resource-definitions dt,
+.resource-venues a {
+  color: var(--console-ink);
+  font-weight: 600;
+}
+.resource-definitions dd {
+  margin: 0;
+}
+.resource-venues {
+  list-style: none;
+  margin: 0;
+}
+.resource-venues li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+.resource-venues img {
+  border-radius: 5px;
+  margin-top: 0.2rem;
+}
+.resource-venues span {
+  display: block;
+  color: var(--console-muted);
+  font: 0.9rem/1.5 var(--console-mono);
+}
+.resource-venues p {
+  margin: 0.35rem 0 0;
+}
+.resource-related {
+  display: flex;
+  gap: 0.65rem 1.5rem;
+  flex-wrap: wrap;
+}
+@media (max-width: 1000px) {
+  .resource-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "index" "article";
+  }
+  .resource-index {
+    position: static;
+    border-left: 2px solid var(--console-cyan);
+    padding-left: 0.9rem;
+  }
+  .resource-index ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+}
+@media (max-width: 460px) {
+  .resource-page {
+    padding: 1rem;
+  }
+  .resource-heading h1 {
+    font-size: clamp(1.85rem, 8vw, 2.7rem);
+  }
+  .resource-heading > p {
+    font-size: 1rem;
+  }
+  .resource-venues li {
+    gap: 0.55rem;
+  }
+}
